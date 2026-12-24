@@ -13,4 +13,5 @@ COPY --from=build /app/target/*.jar app.jar
 # 3. Environment variables
 EXPOSE 8080
 
-ENTRYPOINT ["java", "-jar", "app.jar"]
+# 512MB 인스턴스에서 메모리 한도를 넘지 않도록 JVM 사용량을 제한
+ENTRYPOINT ["java", "-Xmx200m", "-Xss512k", "-XX:+UseSerialGC", "-XX:TieredStopAtLevel=1", "-jar", "app.jar"]
